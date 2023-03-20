@@ -12,7 +12,7 @@ by De Boeck et al. It contains nose as well as nasopharynx samples. Most
 samples were taken using a swab method, but a minority was taking with
 the aspirate method.
 
-# Philosophy of the package
+## Philosophy of the package
 
 A tidyamplicons object is simply a list of three tables:
 
@@ -44,7 +44,7 @@ The main differences with the popular phyloseq package are:
 - In a phyloseq otu table, sometimes the rows are the taxa and sometimes
   the columns. This can easily leads to errors.
 
-# Common workflows
+## Common workflows
 
 We need only two packages: tidyamplicons (of course) and the tidyverse
 set of packages.
@@ -73,7 +73,7 @@ glimpse(urt$samples)
     ## $ passes_qc   <lgl> TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE…
     ## $ sample_id   <chr> "s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10…
 
-## Making a barplot of a subset of samples
+### Making a barplot of a subset of samples
 
 We can very easily create an explorative plot of a subset of our samples
 (e.g., only nose samples taken with the swab method) in the following
@@ -122,7 +122,7 @@ There are more of such functions that add an extra variable to one of
 the tables; we will explore them further in other parts of this
 vignette.
 
-## Making a facet wrapped barplot
+### Making a facet wrapped barplot
 
 We start by selecting the samples we are interesting in: only the ones
 taken with the swab method.
@@ -135,7 +135,7 @@ There are two interesting types of facet wrapped barplots we can make:
 facets with fixed x-axis categories, and facets witout fixed x-axis
 categories.
 
-### Facets with fixed x-axis categories
+**Facets with fixed x-axis categories**
 
 The first type is a plot where there is some variable on the x-axis that
 is not the sample name (the not-very-informative default). We want the
@@ -157,7 +157,7 @@ get_bar_plot(urt_subset, x = location) +
 
 ![](common_workflows_files/figure-gfm/unnamed-chunk-5-1.png)<!-- -->
 
-### Facets without fixed x-axis categories
+**Facets without fixed x-axis categories**
 
 The second type of facet wrapped plot is one where we have the sample
 names on the x-axis, as usual, and they are sorted according to a
@@ -187,7 +187,7 @@ get_bar_plot(urt_subset) +
 
 ![](common_workflows_files/figure-gfm/unnamed-chunk-7-1.png)<!-- -->
 
-## Plotting only a subset of taxa, without “residual”
+### Plotting only a subset of taxa, without “residual”
 
 To be able to do this, we need to do a number of things by hand that
 normally happen “under the hood” in the `get_bar_plot()` function:
